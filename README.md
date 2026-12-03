@@ -20,7 +20,7 @@ locally) -> overlay or popup. The full design is in [`docs/SOFTWARE_DESIGN_SPECI
 ## Requirements
 
 - Windows 10 or 11 (64-bit)
-- [Visual Studio 2022 Community](https://visualstudio.microsoft.com/vs/community/) with the **.NET desktop development** workload (includes the .NET 8 SDK), or just the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
+- [Visual Studio 2026 Community](https://visualstudio.microsoft.com/vs/community/) with the **.NET desktop development** workload (includes the .NET 8 SDK), or just the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/) (runs the translation server; see below for a Python alternative)
 - Internet access on first use (NuGet packages, OCR language data, LibreTranslate language models)
 - Microsoft Visual C++ Redistributable (x64), only if the app reports missing native DLLs
@@ -38,20 +38,6 @@ The server is available at `http://localhost:5000`, which is what SeamTL uses by
 
 To load fewer languages (faster first start, less disk space), open `docker-compose.yml` and uncomment the
 `LT_LOAD_ONLY` lines.
-
-<details>
-<summary>Alternative without Docker (Python)</summary>
-
-Requires Python (check the [LibreTranslate docs](https://github.com/LibreTranslate/LibreTranslate) for supported versions):
-
-```
-python -m venv lt-env
-lt-env\Scripts\activate
-pip install libretranslate
-libretranslate
-```
-
-</details>
 
 ## 2. Build and run SeamTL
 
@@ -130,7 +116,6 @@ The first time a text language is used, its OCR data is downloaded automatically
 - Overlay alignment is approximate, especially on busy photo backgrounds (use popup mode if needed)
 - Auto-detect covers Latin-alphabet languages, Japanese, Simplified Chinese, Korean, Russian, and Arabic;
   choose other languages manually (or add them to `AutoCandidates` in `TextRecognitionComponent.cs`)
-- Multi-monitor setups with different display scaling may be slightly off
 
 ## Third-party components
 
