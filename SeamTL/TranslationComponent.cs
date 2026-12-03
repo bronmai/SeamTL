@@ -4,7 +4,6 @@ using System.Text.Json;
 
 namespace SeamTL;
 
-/// <summary>Talks to a LibreTranslate server. Failures come back inside the result, never as exceptions.</summary>
 public class TranslationComponent
 {
     private readonly SettingsManager _settings;
@@ -15,7 +14,6 @@ public class TranslationComponent
 
     private string BaseUrl => _settings.Current.ServiceUrl.TrimEnd('/');
 
-    /// <summary>Asks the server which languages it has installed. Returns null if it can't be reached.</summary>
     public async Task<List<KeyValuePair<string, string>>?> GetLanguagesAsync()
     {
         try
@@ -41,7 +39,6 @@ public class TranslationComponent
     public Task<TranslationResult> TranslateAsync(string text, string source, string target) =>
         TranslateManyAsync(new[] { text }, source, target);
 
-    /// <summary>Translates several texts in one request. The results come back in the same order.</summary>
     public async Task<TranslationResult> TranslateManyAsync(IReadOnlyList<string> texts, string source, string target)
     {
         string baseUrl = BaseUrl;

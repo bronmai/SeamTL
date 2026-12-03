@@ -1,12 +1,9 @@
 namespace SeamTL;
 
-/// <summary>
 /// Language lists. Entries are (Name, Code) pairs so they can be bound straight to a ComboBox
 /// (DisplayMemberPath = "Key", SelectedValuePath = "Value").
-/// </summary>
 public static class Languages
 {
-    /// <summary>Languages Tesseract can read, using Tesseract's own language codes.</summary>
     public static readonly List<KeyValuePair<string, string>> Ocr = new()
     {
         new("Afrikaans", "afr"), new("Albanian", "sqi"), new("Amharic", "amh"), new("Arabic", "ara"),
@@ -34,10 +31,8 @@ public static class Languages
         new("Yiddish", "yid"), new("Yoruba", "yor"),
     };
 
-    /// <summary>
     /// Only used if the LibreTranslate server can't be reached. Normally the target list is
     /// loaded from the server, so every language it has installed is available.
-    /// </summary>
     public static readonly List<KeyValuePair<string, string>> FallbackTargets = new()
     {
         new("Arabic", "ar"), new("Chinese", "zh"), new("English", "en"), new("French", "fr"),
@@ -47,6 +42,6 @@ public static class Languages
 
     private static readonly HashSet<string> Rtl = new() { "ar", "he", "fa", "ur", "ps", "yi", "dv", "ug" };
 
-    /// <summary>True for right-to-left target languages (Arabic, Hebrew, ...).</summary>
+    ///True for right-to-left target languages (Arabic, Hebrew, ...).
     public static bool IsRtl(string code) => Rtl.Contains(code.Split('-', '_')[0].ToLowerInvariant());
 }

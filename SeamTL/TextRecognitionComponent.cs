@@ -1,7 +1,8 @@
+using System.IO;
 using Tesseract;
 using Drawing = System.Drawing;
-using Imaging = System.Drawing.Imaging;
 using Drawing2D = System.Drawing.Drawing2D;
+using Imaging = System.Drawing.Imaging;
 
 namespace SeamTL;
 
@@ -32,7 +33,6 @@ public class TextRecognitionComponent : IDisposable
         return new RecognizedText(run.Blocks);
     }
 
-    /// <summary>Runs every candidate model at the same time and returns the most confident result.</summary>
     public RecognizedText RecognizeAuto(Drawing.Bitmap image, IReadOnlyList<string> candidates)
     {
         var (png, factor) = PreparePng(image);

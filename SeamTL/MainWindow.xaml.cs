@@ -62,8 +62,6 @@ public partial class MainWindow : Window
             await RefreshTargetLanguagesAsync();
         };
     }
-
-    /// <summary>Loads every language the LibreTranslate server has installed into the "Translate into" list.</summary>
     private async Task RefreshTargetLanguagesAsync()
     {
         var list = await _coordinator.GetTargetLanguagesAsync();
@@ -143,10 +141,6 @@ public partial class MainWindow : Window
         Keyboard.ClearFocus();      // then leave the box
     }
 
-    /// <summary>
-    /// Hides the settings window first so it isn't in the screenshot. It is NOT shown again afterwards:
-    /// re-showing it would steal focus and instantly dismiss the result. Reopen it from the tray icon.
-    /// </summary>
     private async Task TranslateRegionAsync()
     {
         if (IsVisible)

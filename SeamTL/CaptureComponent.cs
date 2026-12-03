@@ -3,11 +3,8 @@ using System.Drawing.Imaging;
 
 namespace SeamTL;
 
-/// <summary>Takes pictures of the screen. Keeps no state between calls.</summary>
 public static class CaptureComponent
-{
-    /// <summary>Captures every monitor as one image. 'bounds' is where that image sits on the virtual screen.</summary>
-    public static Bitmap CaptureVirtualScreen(out Rectangle bounds)
+{    public static Bitmap CaptureVirtualScreen(out Rectangle bounds)
     {
         bounds = new Rectangle(
             Native.GetSystemMetrics(Native.SM_XVIRTUALSCREEN),

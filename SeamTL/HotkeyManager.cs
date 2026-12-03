@@ -5,7 +5,7 @@ using System.Windows.Interop;
 
 namespace SeamTL;
 
-/// <summary>Registers system-wide keyboard shortcuts and calls back when they are pressed.</summary>
+///Registers system-wide keyboard shortcuts and calls back when they are pressed.
 public class HotkeyManager : IDisposable
 {
     private const int WM_HOTKEY = 0x0312;
@@ -26,7 +26,6 @@ public class HotkeyManager : IDisposable
         _source.AddHook(WndProc);
     }
 
-    /// <summary>Try to register a shortcut like "Ctrl+Alt+T". Returns false and an error message on failure.</summary>
     public bool Register(string name, string combo, Action callback, out string error)
     {
         error = "";

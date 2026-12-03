@@ -33,11 +33,9 @@ public class Settings
     /// <summary>Also load English alongside the chosen OCR language (helps with mixed text).</summary>
     public bool AlsoEnglish { get; set; } = true;
 
-    /// <summary>Start hidden in the system tray instead of showing the window.</summary>
     public bool StartMinimized { get; set; } = false;
 }
 
-/// <summary>Small set of Win32 calls used by the app.</summary>
 internal static class Native
 {
     [DllImport("user32.dll")] public static extern int GetSystemMetrics(int index);
@@ -56,6 +54,5 @@ internal static class Native
     // Virtual-screen metrics (cover all monitors), in physical pixels
     public const int SM_XVIRTUALSCREEN = 76, SM_YVIRTUALSCREEN = 77, SM_CXVIRTUALSCREEN = 78, SM_CYVIRTUALSCREEN = 79;
 
-    /// <summary>Physical pixels per WPF device-independent unit on the primary monitor.</summary>
     public static double DpiScale() => GetSystemMetrics(0) / SystemParameters.PrimaryScreenWidth;
 }

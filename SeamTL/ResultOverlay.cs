@@ -9,11 +9,6 @@ using Drawing = System.Drawing;
 
 namespace SeamTL;
 
-/// <summary>
-/// Transparent window placed exactly over the selected region. Each recognized paragraph is covered
-/// by a box that matches the original background colour and contains the translated text, with the
-/// font shrunk until the translation fits.
-/// </summary>
 public class ResultOverlay : Window
 {
     private static readonly FontFamily Font = new("Segoe UI");
@@ -116,11 +111,9 @@ public class ResultOverlay : Window
         return 7;
     }
 
-    /// <summary>
     /// Fill for a text box. Flat backgrounds get a solid colour. For gradients and photos the fill is
     /// interpolated from the pixels just outside the box on all four sides, so it blends in without
     /// containing any of the original text.
-    /// </summary>
     private static (Brush Brush, Color Average) BuildBackground(Drawing.Bitmap bmp, Drawing.Rectangle box)
     {
         Color dominant = DominantColor(bmp, box);
@@ -210,7 +203,6 @@ public class ResultOverlay : Window
 
     private static double Luminance(Color c) => 0.299 * c.R + 0.587 * c.G + 0.114 * c.B;
 
-    /// <summary>Most common colour inside the box (almost always the background behind the text).</summary>
     private static Color DominantColor(Drawing.Bitmap bmp, Drawing.Rectangle r)
     {
         r.Intersect(new Drawing.Rectangle(0, 0, bmp.Width, bmp.Height));

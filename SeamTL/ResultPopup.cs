@@ -6,7 +6,6 @@ using Drawing = System.Drawing;
 
 namespace SeamTL;
 
-/// <summary>Small borderless window showing the translated text near the original region.</summary>
 public class ResultPopup : Window
 {
     private bool _closed;

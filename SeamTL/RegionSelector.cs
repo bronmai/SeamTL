@@ -6,13 +6,10 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using Drawing = System.Drawing;
 using Shapes = System.Windows.Shapes;
+using System.IO;
 
 namespace SeamTL;
 
-/// <summary>
-/// Full-screen dimmed overlay. Shows a frozen screenshot so the user can drag a rectangle over it.
-/// Selection is in screenshot pixel coordinates (null if cancelled).
-/// </summary>
 public class RegionSelector : Window
 {
     private readonly Drawing.Bitmap _shot;
