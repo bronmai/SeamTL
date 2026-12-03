@@ -1,0 +1,18 @@
+services:
+  libretranslate:
+    container_name: seamtl-libretranslate
+    image: libretranslate/libretranslate:latest
+    ports:
+      - "5000:5000"
+    # Starts again automatically whenever Docker Desktop starts, so setup is one-time.
+    restart: unless-stopped
+    # Optional: load only some languages for a faster first start and less disk space.
+    # Uncomment these two lines (and edit the list) to use it:
+    # environment:
+    #   - LT_LOAD_ONLY=en,es,fr,de,it,pt,ja,zh,ko,ru,ar
+    volumes:
+      # Keeps downloaded language models so they are not downloaded again
+      - libretranslate_models:/home/libretranslate/.local:rw
+
+volumes:
+  libretranslate_models:

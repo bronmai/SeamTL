@@ -1,0 +1,55 @@
+<Window x:Class="SeamTL.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="SeamTL - Seamless Translation" Height="640" Width="480"
+        ResizeMode="CanMinimize" WindowStartupLocation="CenterScreen">
+    <DockPanel>
+        <Menu DockPanel.Dock="Top" IsMainMenu="False">
+            <MenuItem Header="_Translate">
+                <MenuItem Header="Translate _Region" Click="Region_Click" />
+                <MenuItem Header="Translate _Clipboard" Click="Clipboard_Click" />
+            </MenuItem>
+            <MenuItem Header="_Exit" Click="Exit_Click" />
+        </Menu>
+
+        <StatusBar DockPanel.Dock="Bottom">
+            <TextBlock x:Name="StatusText" TextWrapping="Wrap" />
+        </StatusBar>
+
+        <StackPanel Margin="16">
+            <TextBlock Text="Settings" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,10" />
+
+            <TextBlock Text="Translate into:" />
+            <ComboBox x:Name="LanguageBox" Margin="0,4,0,10" SelectionChanged="Setting_Changed" />
+
+            <TextBlock Text="Language of the text on screen (for text recognition):" />
+            <ComboBox x:Name="OcrBox" Margin="0,4,0,4" SelectionChanged="Setting_Changed" />
+            <CheckBox x:Name="AlsoEnglishBox" Content="Also recognize English (for mixed-language text)"
+                      Margin="0,0,0,10" Click="Setting_Changed" />
+
+            <TextBlock Text="Show results as:" />
+            <ComboBox x:Name="DisplayBox" Margin="0,4,0,10" SelectedValuePath="Tag" SelectionChanged="Setting_Changed">
+                <ComboBoxItem Content="Overlay on top of the original text" Tag="overlay" />
+                <ComboBoxItem Content="Popup next to the text" Tag="popup" />
+            </ComboBox>
+
+            <TextBlock Text="LibreTranslate address:" />
+            <TextBox x:Name="UrlBox" Margin="0,4,0,10" LostFocus="Setting_Changed" />
+
+            <TextBlock Text="Region capture shortcut (click, then press the keys):" />
+            <TextBox x:Name="RegionKeyBox" Margin="0,4,0,10" IsReadOnly="True"
+                     PreviewKeyDown="Hotkey_PreviewKeyDown"
+                     GotKeyboardFocus="Hotkey_GotFocus" LostKeyboardFocus="Hotkey_LostFocus" />
+
+            <TextBlock Text="Clipboard translation shortcut (click, then press the keys):" />
+            <TextBox x:Name="ClipboardKeyBox" Margin="0,4,0,10" IsReadOnly="True"
+                     PreviewKeyDown="Hotkey_PreviewKeyDown"
+                     GotKeyboardFocus="Hotkey_GotFocus" LostKeyboardFocus="Hotkey_LostFocus" />
+
+            <CheckBox x:Name="StartMinimizedBox" Content="Start minimized" Margin="0,0,0,10" Click="Setting_Changed" />
+
+            <TextBlock Foreground="Gray" TextWrapping="Wrap"
+                       Text="Changes are saved automatically. To change a shortcut, click its box and press the new keys (include Ctrl, Alt or Shift). A shortcut shown in red is invalid or already used by another program. Press Esc to cancel a selection or dismiss a result. Clipboard translations always appear as a popup. The first time you use a text language, its recognition data is downloaded (needs internet once)." />
+        </StackPanel>
+    </DockPanel>
+</Window>
