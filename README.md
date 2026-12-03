@@ -5,7 +5,7 @@ Press a shortcut, drag a rectangle over foreign text, and the translation appear
 original (or in a small popup). It can also translate whatever you have copied to the clipboard.
 
 How it works: screen capture -> text recognition (Tesseract OCR) -> translation (LibreTranslate, running
-locally) -> overlay or popup. The full design is in [`docs/SOFTWARE_DESIGN_SPECIFICATION.pdf`](docs/SOFTWARE_DESIGN_SPECIFICATION.pdf).
+locally) -> overlay or popup.
 
 ## Features
 
